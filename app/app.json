@@ -18,6 +18,11 @@
         "backgroundColor": "#0B1F4B",
         "foregroundImage": "./assets/android-icon-foreground.png"
       }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "5f51f98e-7a5e-4df2-ac9d-7f0eb363e43a"
+      }
     }
   }
 }
