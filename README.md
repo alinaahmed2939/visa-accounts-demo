@@ -27,7 +27,7 @@ _Add screenshots from your phone here, e.g. `docs/dashboard.png`._
 - **App:** React Native with Expo (`app/`), built into an APK with EAS
 - **Server:** Node.js + Express REST API with JWT login and bcrypt passwords (`server/`)
 - **Database:** PostgreSQL on Neon (free online database)
-- **Hosting:** the server runs on Render, so the app works without a laptop
+- **Hosting:** the server runs on Vercel (free), so the app works without a laptop
 
 ### Database tables
 

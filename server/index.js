@@ -17,6 +17,19 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: '100kb' }));
 
+// Make sure the tables (and demo data) exist before the first request is handled.
+let dbReady = null;
+app.use(async (req, res, next) => {
+  if (!dbReady) dbReady = setupDatabase().catch((err) => { dbReady = null; throw err; });
+  try {
+    await dbReady;
+    next();
+  } catch (err) {
+    console.error('Database setup failed:', err.message);
+    res.status(503).json({ error: 'The database is not ready. Please try again in a moment.' });
+  }
+});
+
 // ---------- helpers ----------
 class ApiError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -386,15 +399,10 @@ app.use((err, req, res, next) => {
 });
 
 // ---------- start ----------
+// On Vercel the app is exported. On a laptop or Render, "npm start" runs app.listen.
 const PORT = process.env.PORT || 4000;
-
 if (require.main === module) {
-  setupDatabase()
-    .then(() => app.listen(PORT, () => console.log(`Server running on port ${PORT}`)))
-    .catch((err) => {
-      console.error('Could not set up the database:', err.message);
-      process.exit(1);
-    });
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 }
 
 module.exports = app;
