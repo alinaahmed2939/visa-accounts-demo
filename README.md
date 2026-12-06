@@ -86,6 +86,5 @@ npx expo start
 Set your server address in `app/src/config.js`. Build an APK with `eas build -p android --profile preview`.
 
 ## Team
-
-- _Your name and GitHub link_
-- _Partner name and GitHub link_
+Aleena Ahmed and GitHub link_
+Bisma Syed and GitHub link_
