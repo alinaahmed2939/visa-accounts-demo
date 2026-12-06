@@ -20,7 +20,13 @@ The app shows a "waking up the server" message because the free server sleeps wh
 
 ## Screenshots
 
-_Add screenshots from your phone here, e.g. `docs/dashboard.png`._
+| Login | Dashboard | Clients |
+|---|---|---|
+| <img src="docs/login.png" width="220"> | <img src="docs/dashboard.png" width="220"> | <img src="docs/clients.png" width="220"> |
+
+| Agents | Expenses | Add expense |
+|---|---|---|
+| <img src="docs/agents.png" width="220"> | <img src="docs/expenses.png" width="220"> | <img src="docs/add-expense.png" width="220"> |
 
 ## How it is built
 
